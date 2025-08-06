@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Decode Message</title>
+    <!-- Re-using the same style -->
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 40px; background-image: url('/images/digital.jpg'); background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; }
+        .container { background-color: rgba(0, 0, 0, 0.6); border-radius: 10px; padding: 30px; max-width: 600px; margin: auto; }
+        h1, h2 { text-shadow: 2px 2px 4px #000000; }
+        form { border: 1px solid #555; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 8px; }
+        input[type="file"] { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; background-color: #333; color: #fff; border: 1px solid #555; }
+        button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0056b3; }
+        a { color: #00aaff; }
+        .result-box { background-color: rgba(40, 167, 69, 0.8); border: 1px solid #a8dba8; padding: 15px; border-radius: 8px; margin-top: 20px; }
+        .error-box { background-color: rgba(220, 53, 69, 0.8); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>2. Extract a Message from an Image</h2>
+    <form method="POST" action="/decode" enctype="multipart/form-data">
+        <p>Upload Stego-Image (must be a lossless PNG):</p>
+        <input type="file" name="stegoImage" accept="image/png" required />
+        <button type="submit">Decode Message</button>
+    </form>
+
+    <!-- Display Decoding Result -->
+    <div th:if="${decodedMessage}" class="result-box">
+        <h3>Decoded Message:</h3>
+        <p th:text="${decodedMessage}"></p>
+    </div>
+
+    <!-- Display Decoding Error -->
+    <div th:if="${decodingError}" class="result-box error-box">
+        <h3>Error:</h3>
+        <p th:text="${decodingError}"></p>
+    </div>
+    <p style="text-align:center; margin-top:20px;"><a href="/">Back to Home</a></p>
+</div>
+</body>
+</html>
